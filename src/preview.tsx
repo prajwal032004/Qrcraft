@@ -35,7 +35,7 @@ export function Preview({
     [ext, format] = useState("png"),
     [width, size] = useState("1024"),
     [custom, px] = useState(1200),
-    [name, file] = useState("qrcraft"),
+    [name, file] = useState("qrcrafto"),
     [test, status] = useState(["", ""]);
   const w = width === "Custom" ? custom : +width;
   async function action(task: string) {

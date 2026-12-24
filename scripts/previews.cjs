@@ -31,11 +31,11 @@ write(
     fill: "#5426cb",
   }),
 );
-templates.forEach(({ design }, i) => write(i, qr("QRCraft", design)));
+templates.forEach(({ design }, i) => write(i, qr("QRcrafto", design)));
 for (let i = 0; i < 60; i++)
   write(
     i + 200,
-    qr("QRCraft", { ...base, ...sticker(i), frameColor: base.fg }),
+    qr("QRcrafto", { ...base, ...sticker(i), frameColor: base.fg }),
   );
 for (let i = 0; i < 10; i++)
   write("pattern" + i, decodeURIComponent(pattern(i).split(",")[1]));

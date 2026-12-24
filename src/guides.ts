@@ -21,7 +21,7 @@ export const guides: Record<
     sections: [
       [
         "For a fixed price, include the amount",
-        "Suppose the lunch special costs ₹125.50. Enter the UPI ID and the payee name, then type 125.50 in Amount. Use a short note such as “Lunch special”. QRCraft encodes the amount as am=125.50 and the currency as cu=INR. Enter numbers without a rupee symbol or thousands separator.",
+        "Suppose the lunch special costs ₹125.50. Enter the UPI ID and the payee name, then type 125.50 in Amount. Use a short note such as “Lunch special”. QRcrafto encodes the amount as am=125.50 and the currency as cu=INR. Enter numbers without a rupee symbol or thousands separator.",
       ],
       [
         "For a changing total, leave Amount empty",
@@ -37,7 +37,7 @@ export const guides: Record<
       ],
       [
         "What counts as a successful payment?",
-        "A scan establishes that a device could read the code. QRCraft has no connection to a bank or payment provider. Confirm the payment and its amount in your own transaction records before marking an order paid.",
+        "A scan establishes that a device could read the code. QRcrafto has no connection to a bank or payment provider. Confirm the payment and its amount in your own transaction records before marking an order paid.",
       ],
     ],
   },
@@ -52,7 +52,7 @@ export const guides: Record<
     sections: [
       [
         "Keep a clear border",
-        "The blank area around a QR code is called its quiet zone. QRCraft starts with four modules on each side. A module is one small square of the grid. Leave the blank border in place when cropping artwork or adding a logo to the surrounding page.",
+        "The blank area around a QR code is called its quiet zone. QRcrafto starts with four modules on each side. A module is one small square of the grid. Leave the blank border in place when cropping artwork or adding a logo to the surrounding page.",
       ],
       [
         "Measure the smallest detail",
@@ -87,7 +87,7 @@ export const guides: Record<
       ],
       [
         "Treat the center as part of the code",
-        "Adding a logo switches QRCraft to high error correction. The center still contains information, and some grids have alignment marks near it. If a design fails, shrink the badge and its padding first. Move it slightly if it covers a visible alignment mark.",
+        "Adding a logo switches QRcrafto to high error correction. The center still contains information, and some grids have alignment marks near it. If a design fails, shrink the badge and its padding first. Move it slightly if it covers a visible alignment mark.",
       ],
       [
         "Give the pattern a job",
@@ -114,7 +114,7 @@ export const guides: Record<
       ],
       [
         "Enter the password as written",
-        "Type punctuation directly. QRCraft escapes separators in the Wi-Fi payload. For example, a semicolon inside the password belongs to the password, so the generator inserts a backslash before it in the encoded text. Adding your own extra backslash changes the result.",
+        "Type punctuation directly. QRcrafto escapes separators in the Wi-Fi payload. For example, a semicolon inside the password belongs to the password, so the generator inserts a backslash before it in the encoded text. Adding your own extra backslash changes the result.",
       ],
       [
         "Make a useful desk card",

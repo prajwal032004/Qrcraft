@@ -41,7 +41,7 @@ export default function Bulk({ d, b }: { d: Design; b?: Bars }) {
       rows.forEach(({ svg }, i) => {
         if (svg) z.file("code-" + (i + 1) + ".svg", svg);
       });
-      download(await z.generateAsync({ type: "blob" }), "qrcraft.zip");
+      download(await z.generateAsync({ type: "blob" }), "qrcrafto.zip");
     } catch (e) {
       warn(String(e));
     } finally {

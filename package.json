@@ -1,5 +1,5 @@
 {
-  "name": "qrcraft",
+  "name": "qrcrafto",
   "private": true,
   "scripts": {
     "prebuild": "node scripts/previews.cjs",

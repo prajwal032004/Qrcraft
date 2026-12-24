@@ -129,137 +129,134 @@ export default function Scanner({ only }: { only: boolean }) {
     }
   }
   return (
-    <main className="sub">
-      <div className="wrap work stack">
-        <h1>Code scanner</h1>
-        <Tabs
-          items={["QR only", "Barcodes & QR"]}
-          value={only ? "QR only" : "Barcodes & QR"}
-          change={(v) =>
-            location.assign(
-              v === "QR only" ? "/qr-scanner/" : "/barcode-scanner/",
-            )
-          }
-        />
-        <div className="two columns">
-          <div className="panel pad stack">
-            <button className="btn primary" onClick={() => start(!active)}>
-              <Camera />
-              {active ? "Stop camera" : "Start camera"}
-            </button>
-            <video muted autoPlay playsInline hidden={!active} ref={video} />
-            {active && (
-              <>
-                <select
-                  aria-label="Camera"
-                  value={device}
-                  onChange={(e) => choose(e.target.value)}
+    <>
+      <Tabs
+        items={["QR only", "Barcodes & QR"]}
+        value={only ? "QR only" : "Barcodes & QR"}
+        change={(v) =>
+          location.assign(
+            v === "QR only" ? "/qr-scanner/" : "/barcode-scanner/",
+          )
+        }
+      />
+      <div className="two columns">
+        <div className="panel pad stack">
+          <button className="btn primary" onClick={() => start(!active)}>
+            <Camera />
+            {active ? "Stop camera" : "Start camera"}
+          </button>
+          <video muted autoPlay playsInline hidden={!active} ref={video} />
+          {active && (
+            <>
+              <select
+                aria-label="Camera"
+                value={device}
+                onChange={(e) => choose(e.target.value)}
+              >
+                <option value="">Default camera</option>
+                {cams.map((c) => (
+                  <option key={c.deviceId} value={c.deviceId}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+              {torch && (
+                <button
+                  onClick={async () => {
+                    try {
+                      await ctrl.current?.switchTorch?.(!on);
+                      toggle(!on);
+                    } catch {
+                      warn("Torch unavailable");
+                    }
+                  }}
                 >
-                  <option value="">Default camera</option>
-                  {cams.map((c) => (
-                    <option key={c.deviceId} value={c.deviceId}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-                {torch && (
+                  Turn torch {on ? "off" : "on"}
+                </button>
+              )}
+            </>
+          )}
+          <label
+            className="drop"
+            onDrop={(e) => {
+              e.preventDefault();
+              upload(e.dataTransfer.files[0]);
+            }}
+            onDragOver={(e) => e.preventDefault()}
+          >
+            <Upload /> Drop an image or select a file
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => upload(e.target.files?.[0])}
+            />
+          </label>
+          <p role="status">
+            {error || "For reliable results, show one code at a time."}
+          </p>
+        </div>
+        <div className="panel pad stack">
+          <h2>Scan results</h2>
+          {!result.length && <p>Decoded content will appear here.</p>}
+          {result.map((s, i) => (
+            <div className="stack" key={i}>
+              <pre>{s}</pre>
+              <div className="flex gap-2 flex-wrap">
+                <button
+                  className="btn"
+                  onClick={() =>
+                    navigator.clipboard.writeText(s).then(
+                      () => warn("Copied"),
+                      () => warn("Clipboard unavailable"),
+                    )
+                  }
+                >
+                  Copy
+                </button>
+                <button
+                  className="btn"
+                  onClick={() => download(new Blob([s]), "scan.txt")}
+                >
+                  Download
+                </button>
+                {/^https?:\/\/\S+$/i.test(s) && (
                   <button
-                    onClick={async () => {
-                      try {
-                        await ctrl.current?.switchTorch?.(!on);
-                        toggle(!on);
-                      } catch {
-                        warn("Torch unavailable");
-                      }
+                    className="btn"
+                    onClick={() => {
+                      if (confirm("Leave QRcrafto and open " + s + "?"))
+                        window.open(s, "_blank", "noopener,noreferrer");
                     }}
                   >
-                    Turn torch {on ? "off" : "on"}
+                    Open link
                   </button>
                 )}
-              </>
-            )}
-            <label
-              className="drop"
-              onDrop={(e) => {
-                e.preventDefault();
-                upload(e.dataTransfer.files[0]);
-              }}
-              onDragOver={(e) => e.preventDefault()}
-            >
-              <Upload /> Drop an image or select a file
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => upload(e.target.files?.[0])}
-              />
-            </label>
-            <p role="status">
-              {error || "For reliable results, show one code at a time."}
-            </p>
-          </div>
-          <div className="panel pad stack">
-            <h2>Scan results</h2>
-            {!result.length && <p>Decoded content will appear here.</p>}
-            {result.map((s, i) => (
-              <div className="stack" key={i}>
-                <pre>{s}</pre>
-                <div className="flex gap-2 flex-wrap">
-                  <button
-                    className="btn"
-                    onClick={() =>
-                      navigator.clipboard.writeText(s).then(
-                        () => warn("Copied"),
-                        () => warn("Clipboard unavailable"),
-                      )
-                    }
-                  >
-                    Copy
-                  </button>
-                  <button
-                    className="btn"
-                    onClick={() => download(new Blob([s]), "scan.txt")}
-                  >
-                    Download
-                  </button>
-                  {/^https?:\/\/\S+$/i.test(s) && (
-                    <button
-                      className="btn"
-                      onClick={() => {
-                        if (confirm("Leave QRCraft and open " + s + "?"))
-                          window.open(s, "_blank", "noopener,noreferrer");
-                      }}
-                    >
-                      Open link
-                    </button>
-                  )}
-                </div>
               </div>
-            ))}
-            <div className="row">
-              <strong>Local history</strong>
-              <button
-                className="accent"
-                onClick={() => {
-                  localStorage.removeItem("scans");
-                  list([]);
-                  set([]);
-                }}
-              >
-                Clear history
-              </button>
             </div>
-            {history.map((s) => (
-              <button
-                className="truncate text-left"
-                key={s}
-                onClick={() => set([s])}
-              >
-                {s}
-              </button>
-            ))}
+          ))}
+          <div className="row">
+            <strong>Local history</strong>
+            <button
+              className="accent"
+              onClick={() => {
+                localStorage.removeItem("scans");
+                list([]);
+                set([]);
+              }}
+            >
+              Clear history
+            </button>
           </div>
+          {history.map((s) => (
+            <button
+              className="truncate text-left"
+              key={s}
+              onClick={() => set([s])}
+            >
+              {s}
+            </button>
+          ))}
         </div>
       </div>
-    </main>
+    </>
   );
 }

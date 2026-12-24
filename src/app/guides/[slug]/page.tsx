@@ -1,3 +1,4 @@
+import { pageMeta, Schema } from "../../../seo";
 import { guides } from "../../../guides";
 import { Guide } from "../../../reading";
 type Props = { params: Promise<{ slug: string }> };
@@ -5,9 +6,14 @@ export function generateStaticParams() {
   return Object.keys(guides).map((slug) => ({ slug }));
 }
 export async function generateMetadata({ params }: Props) {
-  const guide = guides[(await params).slug];
-  return { title: guide.title + " | QRCraft", description: guide.intro };
+  return pageMeta("/guides/" + (await params).slug + "/");
 }
 export default async function Page({ params }: Props) {
-  return <Guide slug={(await params).slug} />;
+  const { slug } = await params;
+  return (
+    <>
+      <Schema path={"/guides/" + slug + "/"} />
+      <Guide slug={slug} />
+    </>
+  );
 }

@@ -90,7 +90,7 @@ export function Header() {
               <Mark />
             </span>
             <span>
-              QR<span className="craft">Craft</span>
+              QR<span className="craft">crafto</span>
             </span>
           </a>
           <Navigation />

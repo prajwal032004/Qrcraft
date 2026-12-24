@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import { useState, useEffect, useMemo } from "react";
 import { Undo2, Redo2, RotateCcw, Save } from "lucide-react";
 import { get, set } from "idb-keyval";
-import { route } from "./data";
+import { route, types } from "./data";
 import { styledQR } from "./lettering";
 import { templates, base, Design } from "./qr";
 import { barBase, barcode, Bars } from "./bar";
@@ -23,11 +23,25 @@ const Editor = dynamic(() => import("./editor"), { loading }),
 export default function Studio({
   mode,
   initial,
+  specific,
 }: {
   mode: string;
   initial: string;
+  specific: boolean;
 }) {
-  if (mode.includes("scanner")) return <Scanner only={mode === "qr-scanner"} />;
+  if (mode.includes("scanner"))
+    return (
+      <main className="sub">
+        <div className="wrap work stack">
+          <h1>
+            {mode === "qr-scanner"
+              ? "QR code scanner"
+              : "Barcode and QR scanner"}
+          </h1>
+          <Scanner only={mode === "qr-scanner"} />
+        </div>
+      </main>
+    );
   if (mode === "templates")
     return (
       <main className="sub">
@@ -37,14 +51,22 @@ export default function Studio({
         </div>
       </main>
     );
-  return <Workspace mode={mode} initial={initial} />;
+  return <Workspace specific={specific} mode={mode} initial={initial} />;
 }
-function Workspace({ mode, initial }: { mode: string; initial: string }) {
+function Workspace({
+  mode,
+  initial,
+  specific,
+}: {
+  mode: string;
+  initial: string;
+  specific: boolean;
+}) {
   const bulk = mode === "bulk",
     [bar, switchBar] = useState(mode === "barcode-generator"),
     [id, select] = useState(initial),
     [form, update] = useState(defaults(initial)),
-    [value, change] = useState("QRCraft-01"),
+    [value, change] = useState("QRcrafto-01"),
     [history, record] = useState([{ d: base, b: barBase }]),
     [index, go] = useState(0),
     [toast, notify] = useState(""),
@@ -185,7 +207,9 @@ function Workspace({ mode, initial }: { mode: string; initial: string }) {
               ? "Bulk creation"
               : bar
                 ? "Barcode generator"
-                : "QR code generator"}
+                : specific || id !== "website"
+                  ? (id === "upi" ? "UPI" : types[id][0]) + " QR code generator"
+                  : "QR code generator"}
           </h1>
           <div className="flex items-center gap-1">
             <button

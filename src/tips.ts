@@ -93,7 +93,7 @@ export const tips: Record<string, [string, string]> = {
   ],
   gs1: [
     "Preserve leading zeros",
-    "Enter the assigned GTIN as digits. If using a spreadsheet, store identifiers as text so leading zeros survive. QRCraft checks the digit count and checksum, pads the identifier to 14 digits and adds any batch or serial qualifiers to the link.",
+    "Enter the assigned GTIN as digits. If using a spreadsheet, store identifiers as text so leading zeros survive. QRcrafto checks the digit count and checksum, pads the identifier to 14 digits and adds any batch or serial qualifiers to the link.",
   ],
   bulk: [
     "Prepare a clean CSV",

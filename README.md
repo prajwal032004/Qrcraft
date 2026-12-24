@@ -1,10 +1,10 @@
-![QRCraft — QR Code & Barcode Studio. Your code, your style.](docs/banner.png)
+![QRcrafto — QR Code & Barcode Studio. Your code, your style.](docs/banner.png)
 
-# QRCraft
+# QRcrafto
 
-Design, scan and export QR codes and barcodes in the browser. QRCraft includes 108 templates, custom lettering, UPI payment requests, a barcode editor and CSV batch creation.
+Design, scan and export QR codes and barcodes in the browser. QRcrafto includes 108 templates, custom lettering, UPI payment requests, a barcode editor and CSV batch creation.
 
-[Star QRCraft on GitHub](https://github.com/prajwal032004/Qrcraft) · [Report an issue](https://github.com/prajwal032004/Qrcraft/issues)
+[Open QRcrafto](https://qrcrafto.vercel.app/) · [Star QRcrafto on GitHub](https://github.com/prajwal032004/Qrcraft) · [Report an issue](https://github.com/prajwal032004/Qrcraft/issues)
 
 Use Node 22 and npm.
 
@@ -21,7 +21,7 @@ For the production build, run `npm run build` and then `npm run preview`. Deploy
 
 ## Social previews
 
-The Open Graph and X image is [public/og.png](public/og.png). Set `SITE_URL` to the full public origin before building for a custom domain. Otherwise the build uses the Vercel production domain when available, with the public GitHub image as a fallback.
+The Open Graph and X image is [public/og.png](public/og.png). The canonical site is [qrcrafto.vercel.app](https://qrcrafto.vercel.app/). The site origin in `src/seo.tsx` controls canonical links, structured data, social cards, [robots.txt](https://qrcrafto.vercel.app/robots.txt) and the [sitemap](https://qrcrafto.vercel.app/sitemap.xml). Update it if the public domain changes.
 
 Run `node scripts/banners.cjs` with Chrome installed to regenerate both images and decode their QR codes.
 

@@ -60,7 +60,7 @@ export function Guide({ slug }: { slug: string }) {
             src={"/samples/" + g.sample + ".svg"}
             width="210"
             height="232"
-            alt="Example QR design encoding QRCraft"
+            alt="Example QR design encoding QRcrafto"
           />
         </div>
       </section>

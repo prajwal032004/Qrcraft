@@ -18,7 +18,7 @@ const barcode =
   Buffer.from(
     bwip.toSVG({
       bcid: "code128",
-      text: "QRCraft",
+      text: "QRcrafto",
       scale: 2,
       height: 11,
       barcolor: "211446",
@@ -35,7 +35,7 @@ background:radial-gradient(ellipse 42% 80% at 79% 48%,#c6acff 0,#e7ddff 49%,tran
 .dark{--ink:white;--accent:#b398ff;--orbit:#cbbaff47;--grid:#c6b1ff1b;background:radial-gradient(ellipse 43% 125% at 80% 54%,#8653f1 0,#432697 52%,transparent 97%),linear-gradient(110deg,#100e24,#201449 75%,#341f76)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(95deg,transparent 12%,#000 75%)}
 .copy{position:absolute;left:76px;top:50%;transform:translateY(-50%)}
-.brand{display:flex;align-items:center;font-weight:795;letter-spacing:-.055em;font-size:106px;line-height:1.12}
+.brand{display:flex;align-items:center;font-weight:795;letter-spacing:-.055em;font-size:96px;line-height:1.12}
 .brand img{width:.93em;margin-right:.18em;filter:drop-shadow(0 9px 12px #4921b322)}
 .brand span{color:var(--accent)}
 h1{font-size:39px;letter-spacing:-.052em;font-weight:625;margin:27px 0 0}
@@ -68,7 +68,7 @@ h1{font-size:39px;letter-spacing:-.052em;font-weight:625;margin:27px 0 0}
 .spark{position:absolute;width:36px;aspect-ratio:1;background:var(--accent);clip-path:polygon(50% 0,63% 36%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 36%)}
 .a{right:30px;top:118px}.b{left:44px;bottom:148px;width:27px}.c{right:4px;top:99px;width:18px}
 </style><body class="${dark ? "dark" : ""}"><div class="grid"></div>
-<div class="copy"><div class="brand"><img src="${icon}"/>QR<span>Craft</span></div>
+<div class="copy"><div class="brand"><img src="${icon}"/>QR<span>crafto</span></div>
 <h1>QR Code &amp; Barcode Studio</h1>
 <div class="signature">Your code, your style.<svg viewBox="0 0 215 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13Q90 0 210 7Q159 8 112 16"/></svg></div></div>
 <div class="art">

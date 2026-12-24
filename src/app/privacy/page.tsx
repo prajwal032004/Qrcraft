@@ -1,12 +1,14 @@
-export const metadata = { title: "Privacy and local storage | QRCraft" };
+import { pageMeta, Schema } from "../../seo";
+export const metadata = pageMeta("/privacy/");
 export default function Privacy() {
   return (
     <main className="prose">
+      <Schema path="/privacy/" />
       <h1>Privacy and local storage</h1>
       <section>
         <h2>Codes, images and files</h2>
         <p>
-          QRCraft generates QR codes and barcodes in your browser. The editor
+          QRcrafto generates QR codes and barcodes in your browser. The editor
           reads uploaded fonts, logos, scanner images and CSV files locally. The
           app does not send these files or your payment details to a generation
           service. A downloaded code can be read by anyone who has a copy.
@@ -17,7 +19,7 @@ export default function Privacy() {
         <p>
           Imported fonts are available while the editor is open. Saving a design
           with a custom font stores the selected font file in that project on
-          this device. The Font Studio link opens a separate website. QRCraft
+          this device. The Font Studio link opens a separate website. QRcrafto
           sends no project content with the link.
         </p>
       </section>
@@ -54,7 +56,7 @@ export default function Privacy() {
         <p>
           Loading the site requests pages, scripts, fonts and sample designs
           from the web host. The host may receive normal connection information
-          such as your IP address and requested path. This version of QRCraft
+          such as your IP address and requested path. This version of QRcrafto
           contains no advertising scripts or third-party analytics.
         </p>
       </section>

@@ -16,9 +16,12 @@ import {
 } from "lucide-react";
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import { templates, shapes } from "../qr";
+import { pageMeta, Schema } from "../seo";
+export const metadata = pageMeta("/");
 export default function Home() {
   return (
     <main>
+      <Schema path="/" />
       <Deferred />
       <section className="hero">
         <div className="wrap intro">
@@ -80,7 +83,7 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className="art" aria-label="QRCraft on GitHub">
+          <div className="art" aria-label="QRcrafto on GitHub">
             <div className="orbit" />
             <div className="orbit inner" />
             <div className="deck">
@@ -91,12 +94,12 @@ export default function Home() {
                 href={repositoryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Open QRCraft on GitHub"
-                aria-label="View the QRCraft repository on GitHub (opens in a new tab)"
+                title="Open QRcrafto on GitHub"
+                aria-label="View the QRcrafto repository on GitHub (opens in a new tab)"
               >
                 <div className="heroQR">
                   <img
-                    alt="Scan to open QRCraft on GitHub"
+                    alt="Scan to open QRcrafto on GitHub"
                     src="/samples/hero.svg"
                     width="512"
                     height="512"
@@ -201,7 +204,7 @@ export default function Home() {
             <h2>Put your handwriting on a QR code</h2>
             <p>
               Photograph your letters in Font Studio and export a font. Import
-              it into QRCraft to personalize a sticker or sign a badge with your
+              it into QRcrafto to personalize a sticker or sign a badge with your
               initials.
             </p>
             <div className="flex flex-wrap gap-3">

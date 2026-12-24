@@ -4,6 +4,8 @@ import "./globals.css";
 import { GitHubLink } from "../github";
 import { Header, Mark } from "../ui";
 import localFont from "next/font/local";
+import { origin } from "../seo";
+import type { Metadata } from "next";
 const studio = localFont({
   src: "./StudioGeometric.ttf",
   variable: "--font-studio",
@@ -11,26 +13,17 @@ const studio = localFont({
   weight: "400",
   adjustFontFallback: false,
 });
-const siteUrl =
-  process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : undefined);
-const image = siteUrl
-  ? new URL("/og.png", siteUrl).href
-  : "https://raw.githubusercontent.com/prajwal032004/Qrcraft/main/public/og.png";
-const alt =
-  "QRCraft — QR Code & Barcode Studio. Scan the purple code to open QRCraft on GitHub.";
-export const metadata = {
-  openGraph: {
-    type: "website",
-    siteName: "QRCraft",
-    images: [{ url: image, width: 1200, height: 630, type: "image/png", alt }],
+export const viewport = { themeColor: "#6539ee", colorScheme: "light" };
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  applicationName: "QRcrafto",
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
   },
-  twitter: { card: "summary_large_image", images: [{ url: image, alt }] },
-  title: "QRCraft — QR Code & Barcode Studio",
-  description:
-    "Design custom QR codes and barcodes, create UPI payment codes and scan images locally.",
+  formatDetection: { telephone: false },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -42,7 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer>
           <div className="wrap row">
             <a href="/" className="brand">
-              <Mark /> QRCraft
+              <Mark /> QRcrafto
             </a>
             <span className="hand footerNote">
               Create. Customize. Scan. Export.
@@ -50,7 +43,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex flex-wrap gap-5">
               <GitHubLink compact />
               <a href="/guides/">Guides</a>
-              <a href="/about/">About QRCraft</a>
+              <a href="/about/">About QRcrafto</a>
               <a href="/privacy/">Privacy</a>
             </div>
           </div>

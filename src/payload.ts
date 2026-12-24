@@ -137,9 +137,9 @@ export function payload(id: string, form: Fields) {
       return [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//QRCraft//Studio//EN",
+        "PRODID:-//QRcrafto//Studio//EN",
         "BEGIN:VEVENT",
-        "UID:" + stamp(b) + "-" + enc(a) + "@qrcraft",
+        "UID:" + stamp(b) + "-" + enc(a) + "@qrcrafto",
         "DTSTAMP:" + stamp(b),
         "DTSTART:" + stamp(b),
         "DTEND:" + stamp(c),

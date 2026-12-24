@@ -8,8 +8,8 @@ export function GitHubLink({ compact = false }: { compact?: boolean }) {
       href={repositoryUrl}
       target="_blank"
       rel="noopener noreferrer"
-      title="Open QRCraft on GitHub to star the project"
-      aria-label="Star QRCraft on GitHub (opens in a new tab)"
+      title="Open QRcrafto on GitHub to star the project"
+      aria-label="Star QRcrafto on GitHub (opens in a new tab)"
       className={compact ? "githubFooter" : "githubStar"}
     >
       <FaGithub size={18} aria-hidden="true" />

@@ -1,12 +1,10 @@
 import { Reading } from "../../reading";
-export const metadata = {
-  title: "QR code and barcode guides | QRCraft",
-  description:
-    "Learn to print QR codes, add logos, set UPI amounts, share Wi-Fi and troubleshoot scans with worked examples.",
-};
+import { pageMeta, Schema } from "../../seo";
+export const metadata = pageMeta("/guides/");
 export default function Page() {
   return (
     <main>
+      <Schema path="/guides/" />
       <section className="sub">
         <div className="wrap blockspace">
           <h1>From screen to scanner</h1>
