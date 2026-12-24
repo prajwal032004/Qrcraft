@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.test*
+
+.env*
+!.env.example
+.vercel/
+*.log
+*.zip
+public/typefaces/
+public/samples/
