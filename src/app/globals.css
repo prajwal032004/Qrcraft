@@ -2023,3 +2023,12 @@ footer a {
     transform: rotate(9deg) translate(5%, -2%);
   }
 }
+main details.contactExtras {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.contactExtras .two { margin: 18px 0; }
+.contactExtras .badge { margin-left: 6px; }
+.contactExtras p { font-size: 13px; }
+.contactExtras input { min-width: 0; }

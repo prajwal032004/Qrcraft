@@ -32,11 +32,25 @@ export function payload(id: string, form: Fields) {
       )
         throw Error("Check " + key);
     }
-    if (key === "Email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
-      throw Error("Check email address");
-    if (key === "Phone" && !/^\+?\d{6,15}$/.test(v.replace(/[\s()-]/g, "")))
-      throw Error("Check phone number");
-    if (key === "Phone") return v.replace(/[\s()-]/g, "");
+    if (
+      (key === "Email" || key === "Second email") &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+    )
+      throw Error("Check " + key.toLowerCase() + " address");
+    if (key === "Phone" || key === "Second phone") {
+      const digits = v.replace(/[\s()-]/g, "");
+      if (!/^\+?\d{6,15}$/.test(digits))
+        throw Error("Check " + key.toLowerCase() + " number");
+      return digits;
+    }
+    if (
+      key === "Birthday" &&
+      (!/^\d{4}-\d\d-\d\d$/.test(v) ||
+        !Number.isFinite(Date.parse(v)) ||
+        new Date(v).toISOString().slice(0, 10) !== v ||
+        Date.parse(v) > Date.now())
+    )
+      throw Error("Check birthday");
     return v;
   });
   const [a, b, c, d, e, f, g, h] = values;
@@ -103,16 +117,45 @@ export function payload(id: string, form: Fields) {
       ]
         .filter(Boolean)
         .join("\r\n");
-    case "mecard":
+    case "mecard": {
+      const [
+        name,
+        phone,
+        email,
+        company,
+        role,
+        website,
+        profile,
+        phone2,
+        email2,
+        sound,
+        birthday,
+        address,
+        note,
+      ] = values;
+      const parts = [
+        ["N", name],
+        ["SOUND", sound],
+        ["TEL", phone],
+        ["TEL", phone2],
+        ["EMAIL", email],
+        ["EMAIL", email2],
+        ["ORG", company],
+        ["URL", website],
+        ["URL", profile],
+        ["ADR", address],
+        ["BDAY", birthday.replaceAll("-", "")],
+        ["NOTE", [role, note].filter(Boolean).join(" — ")],
+      ];
       return (
-        "MECARD:N:" +
-        wifi(a) +
-        ";TEL:" +
-        b +
-        ";" +
-        (c ? "EMAIL:" + wifi(c) + ";" : "") +
-        ";"
+        "MECARD:" +
+        parts
+          .filter(([, v]) => v)
+          .map(([tag, v]) => tag + ":" + wifi(v.replace(/[\r\n]+/g, " ")))
+          .join(";") +
+        ";;"
       );
+    }
     case "gps":
     case "location":
       if (

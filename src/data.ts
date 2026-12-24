@@ -74,7 +74,12 @@ export const types: Record<string, [string, typeof Wifi, string, string]> = {
     "Title|Start|End|Meeting URL|Description*",
   ],
   review: ["Google review", Star, "#e19a20", "Google review URL"],
-  mecard: ["MeCard", Contact, "#087d88", "Name|Phone|Email*"],
+  mecard: [
+    "MeCard",
+    Contact,
+    "#087d88",
+    "Name|Phone|Email*|Company*|Job title*|Website URL*|Profile URL*|Second phone*|Second email*|Pronunciation*|Birthday*|Postal address*|Note*",
+  ],
   social: [
     "Social links",
     Users,

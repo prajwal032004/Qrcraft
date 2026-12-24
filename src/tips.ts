@@ -53,7 +53,7 @@ export const tips: Record<string, [string, string]> = {
   ],
   mecard: [
     "Choose a compact contact format",
-    "A MeCard works well for a name, phone number and email. If you also need a company, role, postal address or website, choose vCard from the destination picker.",
+    "Keep the card easy to scan by including only the details people need. Test the contact import on your phone before printing. Choose vCard for a dedicated job title field.",
   ],
   social: [
     "Share a list or a single page",

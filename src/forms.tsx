@@ -14,6 +14,85 @@ export function Content({
   update: (v: Fields) => void;
   choose: (id: string) => void;
 }) {
+  const labels = fields(id);
+  const extra = id === "mecard" ? labels.slice(3) : [];
+  const count = extra.filter((label) =>
+    form[label.slice(0, -1)]?.trim(),
+  ).length;
+  const renderField = (label: string) => {
+    const k = label.replace("*", ""),
+      v = form[k] || "",
+      change = (s: string) => update({ ...form, [k]: s });
+    if (k === "Password" && form.Security === "nopass") return null;
+    if (k === "Hidden network")
+      return (
+        <Check
+          key={k}
+          label={k}
+          value={!!v}
+          change={(s) => change(s ? "yes" : "")}
+        />
+      );
+    if (k === "Security")
+      return (
+        <Choice
+          key={k}
+          label={k}
+          value={v}
+          options={["WPA", "WEP", "nopass"]}
+          change={change}
+        />
+      );
+    return (
+      <label
+        key={k}
+        className={
+          id === "mecard" && ["Email", "Postal address", "Note"].includes(k)
+            ? "col-span-full"
+            : undefined
+        }
+      >
+        {k}
+        {label.endsWith("*") ? " (optional)" : ""}
+        {["Note", "Text", "Description", "Message", "Payload"].includes(k) ? (
+          <textarea
+            value={v}
+            maxLength={2950}
+            rows={3}
+            onChange={(e) => change(e.target.value)}
+          />
+        ) : (
+          <input
+            placeholder={
+              k === "UPI ID"
+                ? "name@bank"
+                : k.startsWith("Amount")
+                  ? "0.00"
+                  : k.endsWith("URL")
+                    ? "https://"
+                    : ""
+            }
+            inputMode={k.startsWith("Amount") ? "decimal" : undefined}
+            type={
+              k === "Birthday"
+                ? "date"
+                : /^(Second )?phone$/i.test(k)
+                  ? "tel"
+                  : /^(Second )?email$/i.test(k)
+                    ? "email"
+                    : k === "Start" || k === "End"
+                      ? "datetime-local"
+                      : k === "Password"
+                        ? "password"
+                        : "text"
+            }
+            value={v}
+            onChange={(e) => change(e.target.value)}
+          />
+        )}
+      </label>
+    );
+  };
   return (
     <section className="panel pad stack">
       <div className="row">
@@ -21,68 +100,25 @@ export function Content({
         <TypePicker id={id} choose={choose} />
       </div>
       <div className={fields(id).length > 1 ? "two" : "stack"}>
-        {fields(id).map((label) => {
-          const k = label.replace("*", ""),
-            v = form[k] || "",
-            change = (s: string) => update({ ...form, [k]: s });
-          if (k === "Password" && form.Security === "nopass") return null;
-          if (k === "Hidden network")
-            return (
-              <Check
-                key={k}
-                label={k}
-                value={!!v}
-                change={(s) => change(s ? "yes" : "")}
-              />
-            );
-          if (k === "Security")
-            return (
-              <Choice
-                key={k}
-                label={k}
-                value={v}
-                options={["WPA", "WEP", "nopass"]}
-                change={change}
-              />
-            );
-          return (
-            <label key={k}>
-              {k}
-              {label.endsWith("*") ? " (optional)" : ""}
-              {["Text", "Description", "Message", "Payload"].includes(k) ? (
-                <textarea
-                  value={v}
-                  maxLength={2950}
-                  rows={3}
-                  onChange={(e) => change(e.target.value)}
-                />
-              ) : (
-                <input
-                  placeholder={
-                    k === "UPI ID"
-                      ? "name@bank"
-                      : k.startsWith("Amount")
-                        ? "0.00"
-                        : k.endsWith("URL")
-                          ? "https://"
-                          : ""
-                  }
-                  inputMode={k.startsWith("Amount") ? "decimal" : undefined}
-                  type={
-                    k === "Start" || k === "End"
-                      ? "datetime-local"
-                      : k === "Password"
-                        ? "password"
-                        : "text"
-                  }
-                  value={v}
-                  onChange={(e) => change(e.target.value)}
-                />
-              )}
-            </label>
-          );
-        })}
+        {(extra.length ? labels.slice(0, 3) : labels).map(renderField)}
       </div>
+      {extra.length > 0 && (
+        <details className="contactExtras">
+          <summary>
+            More contact details{" "}
+            {count > 0 && <span className="badge ready">{count} added</span>}
+          </summary>
+          <p>
+            Only filled fields are shared. Anyone who scans this code can read
+            them.
+          </p>
+          <div className="two">{extra.map(renderField)}</div>
+          <p>
+            Job title is saved in the note. Some contacts apps may skip the
+            company or extra numbers.
+          </p>
+        </details>
+      )}
       {id === "upi" && (
         <p>
           Amount in INR. Leave blank for the payer to enter. Verify the

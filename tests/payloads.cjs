@@ -13,6 +13,31 @@ require.extensions[".ts"] = (m, p) =>
     p,
   );
 const { payload } = require("../src/payload.ts");
+const contact = { Name: "Sam", Phone: "+91 9876543210" };
+assert.equal(payload("mecard", contact), "MECARD:N:Sam;TEL:+919876543210;;");
+assert.equal(
+  payload("mecard", {
+    ...contact,
+    Email: "sam@example.org",
+    Company: "Studio;1",
+    "Job title": "Designer",
+    "Website URL": "https://example.org",
+    "Profile URL": "https://example.org/sam",
+    "Second phone": "123-456-7890",
+    "Second email": "info@example.org",
+    Pronunciation: "Sam",
+    Birthday: "2000-02-29",
+    "Postal address": "South, City",
+    Note: "Hello\nthere",
+  }),
+  "MECARD:N:Sam;SOUND:Sam;TEL:+919876543210;TEL:1234567890;EMAIL:sam@example.org;EMAIL:info@example.org;ORG:Studio\\;1;URL:https\\://example.org;URL:https\\://example.org/sam;ADR:South\\, City;BDAY:20000229;NOTE:Designer — Hello there;;",
+);
+for (const invalid of [
+  { Birthday: "2023-02-29" },
+  { "Second phone": "abc" },
+  { "Second email": "no" },
+  { "Profile URL": "javascript:void(0)" },
+]) assert.throws(() => payload("mecard", { ...contact, ...invalid }));
 const payment = { "UPI ID": "sample@bank", "Payee name": "Sample Store" };
 assert.equal(
   payload("upi", {

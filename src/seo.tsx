@@ -75,7 +75,7 @@ const details: Record<string, string> = {
   review:
     "Share your business’s Google review link on a counter card or receipt. Add a review sticker, customize the design and test the destination.",
   mecard:
-    "Create a compact MeCard contact QR code with a name, phone number and email address. Add your initials or logo and export a printable design.",
+    "Create a MeCard QR code with phone numbers, emails, company, website, birthday and address. Add a logo and download your contact QR code for free.",
   social:
     "Combine two or three profile URLs in a plain-text QR code. Preview the link list and personalize the design with social icons and custom colors.",
   instagram:
