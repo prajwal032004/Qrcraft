@@ -1,3 +1,5 @@
+![QRCraft — QR Code & Barcode Studio. Your code, your style.](docs/banner.png)
+
 # QRCraft
 
 Design, scan and export QR codes and barcodes in the browser. QRCraft includes 108 templates, custom lettering, UPI payment requests, a barcode editor and CSV batch creation.
@@ -16,6 +18,12 @@ npm run dev
 The dev and build commands generate the sample images and licensed font assets automatically. The homepage QR code opens the GitHub repository. Its destination and the project links share one setting in `src/repository.ts`.
 
 For the production build, run `npm run build` and then `npm run preview`. Deploy the resulting `out` directory as a static site. Use HTTPS or localhost for camera and clipboard access.
+
+## Social previews
+
+The Open Graph and X image is [public/og.png](public/og.png). Set `SITE_URL` to the full public origin before building for a custom domain. Otherwise the build uses the Vercel production domain when available, with the public GitHub image as a fallback.
+
+Run `node scripts/banners.cjs` with Chrome installed to regenerate both images and decode their QR codes.
 
 ## Payment QR codes
 
