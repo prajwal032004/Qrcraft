@@ -55,7 +55,7 @@ const details: Record<string, string> = {
   upi: "Create a UPI payment QR code with your UPI ID, payee name, optional INR amount and transaction note. Choose a payment template and test it before sharing.",
   wifi: "Share guest Wi-Fi with a QR code for your network name, password and security type. Design a printable sign and generate it locally in your browser.",
   vcard:
-    "Put your name, phone, email, company, address and website in a vCard QR code. Create a digital contact for a printed card or an event badge.",
+    "Create a free vCard QR code with multiple phone numbers, emails, social links and work details. Download a VCF contact file or print a custom QR code.",
   whatsapp:
     "Create a WhatsApp QR code that opens a chat with your number and an optional prefilled message for bookings, orders or customer support.",
   text: "Encode a message, equipment ID or short instructions in a plain text QR code. The text can be read without opening a website.",

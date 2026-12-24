@@ -1,6 +1,17 @@
 import { tips } from "./tips";
-import { TypePicker } from "./artwork";
-import { fields, Fields } from "./payload";
+import { FaGithub, FaTelegram } from "react-icons/fa6";
+import {
+  Download,
+  Link2,
+  MapPin,
+  Phone,
+  Share2,
+  UserRound,
+} from "lucide-react";
+import { cardBasics, cardGroups, profileSites } from "./data";
+import { download } from "./export";
+import { Artwork, TypePicker } from "./artwork";
+import { fields, Fields, payload } from "./payload";
 import { Bars, formats } from "./bar";
 import { Check, Range, Choice, Color } from "./controls";
 export function Content({
@@ -19,10 +30,20 @@ export function Content({
   const count = extra.filter((label) =>
     form[label.slice(0, -1)]?.trim(),
   ).length;
+  let card = "";
+  if (id === "vcard" && form["First name"]?.trim()) {
+    try {
+      card = payload(id, form);
+    } catch {
+      /* The QR preview reports field errors. */
+    }
+  }
   const renderField = (label: string) => {
     const k = label.replace("*", ""),
       v = form[k] || "",
       change = (s: string) => update({ ...form, [k]: s });
+    const site = id === "vcard" && k.endsWith(" URL") ? k.slice(0, -4) : "";
+    const profile = site in profileSites;
     if (k === "Password" && form.Security === "nopass") return null;
     if (k === "Hidden network")
       return (
@@ -47,13 +68,34 @@ export function Content({
       <label
         key={k}
         className={
-          id === "mecard" && ["Email", "Postal address", "Note"].includes(k)
+          (id === "mecard" &&
+            ["Email", "Postal address", "Note"].includes(k)) ||
+          (id === "vcard" && ["Website URL", "Note", "Address"].includes(k))
             ? "col-span-full"
             : undefined
         }
       >
-        {k}
-        {label.endsWith("*") ? " (optional)" : ""}
+        {profile ? (
+          <span className="profileName">
+            {site === "GitHub" ? (
+              <FaGithub size={18} />
+            ) : site === "Telegram" ? (
+              <FaTelegram size={18} color="#168acc" />
+            ) : site === "Other" ? (
+              <Link2 size={18} />
+            ) : (
+              <Artwork id={site.toLowerCase()} size={20} />
+            )}
+            {k}
+          </span>
+        ) : id === "vcard" && k === "Phone" ? (
+          "Mobile phone"
+        ) : (
+          k
+        )}
+        {label.endsWith("*") && (id !== "vcard" || cardBasics.includes(k))
+          ? " (optional)"
+          : ""}
         {["Note", "Text", "Description", "Message", "Payload"].includes(k) ? (
           <textarea
             value={v}
@@ -64,21 +106,23 @@ export function Content({
         ) : (
           <input
             placeholder={
-              k === "UPI ID"
-                ? "name@bank"
-                : k.startsWith("Amount")
-                  ? "0.00"
-                  : k.endsWith("URL")
-                    ? "https://"
-                    : ""
+              profile && profileSites[site]
+                ? "https://" + profileSites[site].split("|")[0] + "/"
+                : k === "UPI ID"
+                  ? "name@bank"
+                  : k.startsWith("Amount")
+                    ? "0.00"
+                    : k.endsWith("URL")
+                      ? "https://"
+                      : ""
             }
             inputMode={k.startsWith("Amount") ? "decimal" : undefined}
             type={
               k === "Birthday"
                 ? "date"
-                : /^(Second )?phone$/i.test(k)
+                : /^(?:(Second|Work|Home) )?phone$|^Fax$/i.test(k)
                   ? "tel"
-                  : /^(Second )?email$/i.test(k)
+                  : /^(?:(Second|Work|Other) )?email$/i.test(k)
                     ? "email"
                     : k === "Start" || k === "End"
                       ? "datetime-local"
@@ -100,8 +144,56 @@ export function Content({
         <TypePicker id={id} choose={choose} />
       </div>
       <div className={fields(id).length > 1 ? "two" : "stack"}>
-        {(extra.length ? labels.slice(0, 3) : labels).map(renderField)}
+        {(id === "vcard"
+          ? labels.slice(0, cardBasics.length)
+          : extra.length
+            ? labels.slice(0, 3)
+            : labels
+        ).map(renderField)}
       </div>
+      {id === "vcard" && (
+        <>
+          <div className="vcardGroups">
+            {cardGroups.map(({ title, keys }, i) => {
+              const Icon = [Phone, Share2, MapPin, UserRound][i];
+              const filled = keys.filter((key) => form[key]?.trim()).length;
+              return (
+                <details className="contactExtras" key={title}>
+                  <summary>
+                    <span>
+                      <Icon size={17} aria-hidden />
+                      {title}
+                    </span>
+                    {filled > 0 && (
+                      <span className="badge ready">{filled} added</span>
+                    )}
+                  </summary>
+                  {i === 1 && (
+                    <p>
+                      Paste full profile links. They’ll appear as websites in
+                      the saved contact.
+                    </p>
+                  )}
+                  <div className="two">{keys.map(renderField)}</div>
+                </details>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            className="btn"
+            disabled={!card}
+            onClick={() =>
+              download(
+                new Blob([card + "\r\n"], { type: "text/vcard;charset=utf-8" }),
+                "QRcrafto-contact.vcf",
+              )
+            }
+          >
+            <Download size={17} /> Download contact (.vcf)
+          </button>
+        </>
+      )}
       {extra.length > 0 && (
         <details className="contactExtras">
           <summary>

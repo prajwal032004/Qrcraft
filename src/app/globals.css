@@ -2032,3 +2032,11 @@ main details.contactExtras {
 .contactExtras .badge { margin-left: 6px; }
 .contactExtras p { font-size: 13px; }
 .contactExtras input { min-width: 0; }
+.vcardGroups {display:grid; gap:10px; min-width:0;grid-template-columns:minmax(0,1fr)}
+.vcardGroups summary {font-size:14px;cursor:pointer;}
+.vcardGroups summary > span:first-child,.profileName {display:inline-flex;gap:8px;align-items:center;vertical-align:middle}
+.vcardGroups summary svg {color:var(--accent)}
+.vcardGroups details[open] {border-color:var(--accent)}
+.vcardGroups .two {margin-bottom:4px}
+.vcardGroups label {gap:7px}
+@media(max-width:400px){.vcardGroups summary {font-size:13px}.vcardGroups details.contactExtras {padding:13px 9px}}

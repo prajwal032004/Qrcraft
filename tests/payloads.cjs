@@ -13,6 +13,39 @@ require.extensions[".ts"] = (m, p) =>
     p,
   );
 const { payload } = require("../src/payload.ts");
+const person = { "First name": "Sam", "Last name": "Rao" };
+const rich = payload("vcard", {
+  ...person,
+  Phone: "+91 1234567890",
+  "Work phone": "1234567890",
+  "Home phone": "6543210",
+  Fax: "3210987",
+  Email: "a@example.com",
+  "Work email": "b@example.com",
+  "Other email": "c@example.com",
+  "GitHub URL": "https://github.com/sam",
+  "Instagram URL": "https://instagram.com/sam",
+  Note: "Test;\rTEL:456789 " + "अनु".repeat(35),
+  City: "Pune",
+  Country: "India",
+});
+assert.equal(rich.match(/^TEL;/gm).length, 4);
+assert.equal(rich.match(/^EMAIL;/gm).length, 3);
+assert.equal(rich.match(/^URL:/gm).length, 2);
+assert(rich.includes("ADR:;;;Pune;;;India"));
+assert(
+  rich
+    .replaceAll("\r\n ", "")
+    .includes("Test\\;\\nTEL:456789 " + "अनु".repeat(35)),
+);
+assert(rich.split("\r\n").every((line) => Buffer.byteLength(line) <= 75));
+for (const invalid of [
+  { "LinkedIn URL": "https://linkedin.com.example.org/me" },
+  { "Other URL": "javascript:alert(1)" },
+  { "Work phone": "x" },
+  { "Other email": "a" },
+])
+  assert.throws(() => payload("vcard", { ...person, ...invalid }));
 const contact = { Name: "Sam", Phone: "+91 9876543210" };
 assert.equal(payload("mecard", contact), "MECARD:N:Sam;TEL:+919876543210;;");
 assert.equal(
@@ -37,7 +70,8 @@ for (const invalid of [
   { "Second phone": "abc" },
   { "Second email": "no" },
   { "Profile URL": "javascript:void(0)" },
-]) assert.throws(() => payload("mecard", { ...contact, ...invalid }));
+])
+  assert.throws(() => payload("mecard", { ...contact, ...invalid }));
 const payment = { "UPI ID": "sample@bank", "Payee name": "Sample Store" };
 assert.equal(
   payload("upi", {

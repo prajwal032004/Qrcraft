@@ -23,6 +23,52 @@ import {
   Share2,
   Play,
 } from "lucide-react";
+export const profileSites: Record<string, string> = {
+  LinkedIn: "linkedin.com",
+  Instagram: "instagram.com",
+  Facebook: "facebook.com",
+  YouTube: "youtube.com|youtu.be",
+  X: "x.com|twitter.com",
+  WhatsApp: "wa.me|whatsapp.com",
+  GitHub: "github.com",
+  Telegram: "t.me|telegram.me",
+  Other: "",
+};
+export const cardGroups = [
+  {
+    title: "More phones & emails",
+    keys: ["Work phone", "Home phone", "Fax", "Work email", "Other email"],
+  },
+  {
+    title: "Social profiles",
+    keys: Object.keys(profileSites).map((site) => site + " URL"),
+  },
+  {
+    title: "Postal address",
+    keys: ["Address", "City", "State or region", "Postal code", "Country"],
+  },
+  {
+    title: "Personal & work details",
+    keys: [
+      "Middle name",
+      "Nickname",
+      "Prefix",
+      "Suffix",
+      "Department",
+      "Birthday",
+      "Note",
+    ],
+  },
+];
+export const cardBasics = [
+  "First name",
+  "Last name",
+  "Phone",
+  "Email",
+  "Organization",
+  "Job title",
+  "Website URL",
+];
 export const types: Record<string, [string, typeof Wifi, string, string]> = {
   website: ["Website", Link2, "#6c46ed", "Website URL"],
   upi: [
@@ -41,7 +87,9 @@ export const types: Record<string, [string, typeof Wifi, string, string]> = {
     "vCard",
     Contact,
     "#f17b25",
-    "First name|Last name*|Organization*|Job title*|Phone*|Email*|Website URL*|Address*",
+    [...cardBasics, ...cardGroups.flatMap((group) => group.keys)]
+      .map((key, i) => key + (i ? "*" : ""))
+      .join("|"),
   ],
   whatsapp: [
     "WhatsApp",

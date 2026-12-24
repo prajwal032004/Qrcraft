@@ -5,7 +5,7 @@ export const tips: Record<string, [string, string]> = {
   ],
   vcard: [
     "Test the saved contact",
-    "Enter your name exactly as it should appear in someone’s address book. Include the international prefix in your phone number. After scanning, open the contact preview and check that your organization and job title land in separate fields.",
+    "Use international phone numbers. Social profiles are saved as website links. Some apps show only the first link or number, so check the saved contact before printing. Anyone scanning the code can read all included details.",
   ],
   whatsapp: [
     "Start a useful conversation",
