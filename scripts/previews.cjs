@@ -39,4 +39,30 @@ for (let i = 0; i < 60; i++)
   );
 for (let i = 0; i < 10; i++)
   write("pattern" + i, decodeURIComponent(pattern(i).split(",")[1]));
+// Barcode labels for the homepage artwork and share cards.
+const bwip = require("bwip-js");
+for (const [name, options] of [
+  [
+    "label",
+    {
+      bcid: "code128",
+      text: "QRCRAFTO-01",
+      height: 12,
+      textxalign: "center",
+      textsize: 9,
+      textyoffset: -3,
+    },
+  ],
+  ["ean", { bcid: "ean13", text: "5901234123457", height: 18 }],
+])
+  write(
+    name,
+    bwip.toSVG({
+      ...options,
+      scale: 2,
+      includetext: true,
+      barcolor: "160d33",
+      textcolor: "160d33",
+    }),
+  );
 require("./fonts.cjs");

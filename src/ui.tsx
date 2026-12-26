@@ -3,8 +3,17 @@ import { GitHubLink } from "./github";
 import { Navigation, MobileMenu } from "./navigation";
 import { Artwork } from "./artwork";
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { links, route, types } from "./data";
-import { Menu, Search, FolderOpen, X, Trash2, ChevronDown } from "lucide-react";
+import {
+  Menu,
+  Search,
+  FolderOpen,
+  X,
+  Trash2,
+  LayoutGrid,
+  Minus,
+} from "lucide-react";
 import { entries, del } from "idb-keyval";
 import { LazyMotion, m, MotionConfig } from "framer-motion";
 const loadMotion = () => import("./features").then((lib) => lib.default);
@@ -61,7 +70,15 @@ export function Modal({
 export function Header() {
   const [modal, show] = useState(""),
     [q, search] = useState(""),
-    [saved, list] = useState<[string, { url: string; name: string }][]>([]);
+    [saved, list] = useState<[string, { url: string; name: string }][]>([]),
+    path = usePathname();
+  // The editor keeps its own sticky preview, so the header scrolls away there.
+  const view =
+    path === "/"
+      ? "home"
+      : /generator|scanner|bulk/.test(path)
+        ? "tool"
+        : "page";
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -83,7 +100,7 @@ export function Header() {
   ];
   return (
     <>
-      <header>
+      <header data-view={view}>
         <div className="wrap row">
           <a className="brand" href="/">
             <span className="brandIcon">
@@ -94,7 +111,7 @@ export function Header() {
             </span>
           </a>
           <Navigation />
-          <div className="flex items-center gap-1">
+          <div className="headTools">
             <button
               className="icon desktop"
               title="Search (Ctrl K)"
@@ -164,37 +181,27 @@ export function Header() {
     </>
   );
 }
-export function Destinations({ all = false }: { all?: boolean }) {
-  const [expanded, toggle] = useState(all);
+export function Destinations() {
+  const [expanded, toggle] = useState(false),
+    count = Object.keys(types).length;
   return (
     <div className="stack">
       <div className="row">
         <h2>Choose a QR type</h2>
-        {!all && (
-          <button
-            className="accent flex gap-1 items-center"
-            onClick={() => toggle(!expanded)}
-          >
-            {expanded ? "Show less" : "View all types"}{" "}
-            <ChevronDown size={17} />
-          </button>
-        )}
+        <a className="accent" href="/qr-generator/">
+          Open the generator →
+        </a>
       </div>
       <MotionConfig reducedMotion="user">
         <LazyMotion features={loadMotion}>
-          <m.div className="dest">
+          <div className={expanded ? "dest open" : "dest"}>
             {Object.entries(types)
               .slice(0, expanded ? undefined : 8)
-              .map(([id, [label, Icon, color]]) => (
-                <m.a
-                  whileTap={{ scale: 0.98 }}
-                  className="panel"
-                  key={id}
-                  href={route(id)}
-                >
+              .map(([id, [label, , color]]) => (
+                <m.a whileTap={{ scale: 0.97 }} key={id} href={route(id)}>
                   <span
                     style={{
-                      background: id === "upi" ? "#ffffff" : color + "0c",
+                      background: id === "upi" ? "#ffffff" : color + "12",
                       color,
                     }}
                   >
@@ -203,7 +210,17 @@ export function Destinations({ all = false }: { all?: boolean }) {
                   {label}
                 </m.a>
               ))}
-          </m.div>
+            <button
+              aria-expanded={expanded}
+              onClick={() => toggle(!expanded)}
+              className="destMore"
+            >
+              <span>
+                {expanded ? <Minus size={24} /> : <LayoutGrid size={24} />}
+              </span>
+              {expanded ? "Show less" : "All " + count + " types"}
+            </button>
+          </div>
         </LazyMotion>
       </MotionConfig>
     </div>

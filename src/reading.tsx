@@ -17,20 +17,16 @@ export function Reading({
           </a>
         )}
       </div>
-      <div className="three">
+      <div className={limit < 6 ? "three swipe" : "three"}>
         {Object.entries(guides)
           .filter(([slug]) => slug !== skip)
           .slice(0, limit)
           .map(([slug, g]) => (
-            <a
-              key={slug}
-              className="panel pad stack"
-              href={"/guides/" + slug + "/"}
-            >
-              <div className="row accent">
+            <a key={slug} className="guideCard" href={"/guides/" + slug + "/"}>
+              <span className="topic">
                 {g.topic}
-                <ArrowUpRight size={18} />
-              </div>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </span>
               <h3>{g.title}</h3>
               <p>{g.intro}</p>
             </a>

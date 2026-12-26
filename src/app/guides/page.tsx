@@ -8,7 +8,7 @@ export default function Page() {
       <section className="sub">
         <div className="wrap blockspace">
           <h1>From screen to scanner</h1>
-          <p>
+          <p className="lead">
             Step-by-step help for designing, printing and testing codes in
             everyday use.
           </p>

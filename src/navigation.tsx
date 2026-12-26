@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   Barcode,
+  BookOpen,
   ChevronDown,
   Files,
   IndianRupee,
@@ -83,7 +84,13 @@ export function MobileMenu({ search }: { search: () => void }) {
       </button>
       <Items start={0} end={7} />
       <a className="menuItem" href="/guides/">
-        Practical guides
+        <i>
+          <BookOpen size={20} />
+        </i>
+        <span>
+          Practical guides
+          <small>Print, test and pick the right code</small>
+        </span>
       </a>
     </div>
   );

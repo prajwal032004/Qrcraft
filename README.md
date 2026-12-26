@@ -21,9 +21,9 @@ For the production build, run `npm run build` and then `npm run preview`. Deploy
 
 ## Social previews
 
-The Open Graph and X image is [public/og.png](public/og.png). The canonical site is [qrcrafto.vercel.app](https://qrcrafto.vercel.app/). The site origin in `src/seo.tsx` controls canonical links, structured data, social cards, [robots.txt](https://qrcrafto.vercel.app/robots.txt) and the [sitemap](https://qrcrafto.vercel.app/sitemap.xml). Update it if the public domain changes.
+Each canonical page has its own 1200 × 630 card in [public/og](public/og), named after its path. The QR code on a card opens that page. The canonical site is [qrcrafto.vercel.app](https://qrcrafto.vercel.app/). The site origin in `src/seo.tsx` controls canonical links, structured data, social cards, [robots.txt](https://qrcrafto.vercel.app/robots.txt) and the [sitemap](https://qrcrafto.vercel.app/sitemap.xml). Update it if the public domain changes.
 
-Run `node scripts/banners.cjs` with Chrome installed to regenerate both images and decode their QR codes.
+Run `node scripts/banners.cjs` with Chrome installed to regenerate the cards, the README banner and the app icons. The script decodes every QR code it draws and rejects cards over 300 KB. Pass part of a file name, such as `node scripts/banners.cjs home`, to render only matching cards. Run it again after changing a page title in `src/seo.tsx`, then check the build with `node tests/static.cjs`.
 
 ## Payment QR codes
 
@@ -57,3 +57,8 @@ Choose Sticker or Logo → Custom badge, then open All fonts to see the current 
 To create your own, open [Font Studio](https://fontstudio-website.vercel.app/) and export a TTF, OTF, WOFF or WOFF2 outline font up to 5 MB. Import the file in the editor. It stays in memory during the session. Saving a project stores its selected font files locally. For built-in and imported fonts, the renderer converts the used glyphs to SVG paths. A font must contain the characters you use.
 
 Run `node tests/lettering.cjs` after building to verify vector lettering on each bundled face.
+
+## Credits
+
+Designed and built by the [Tevanza Team](https://tevanza-portfolio.vercel.app/).
+The product cards on the homepage and the footer row are listed in `src/credits.ts`; their logos are in `public/brands/`.

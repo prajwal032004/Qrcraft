@@ -15,17 +15,6 @@ export default function Motion() {
         prevent: (el) => !!el.closest("dialog,textarea,.scroll"),
       });
       lenis.on("scroll", ScrollTrigger.update);
-      if (document.querySelector(".art")) {
-        gsap.to(".orbit", {
-          yPercent: 15,
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
       document.querySelectorAll(".reveal").forEach((el) =>
         gsap.from(el.children, {
           opacity: 0.84,
@@ -37,34 +26,28 @@ export default function Motion() {
         }),
       );
       const controller = new AbortController();
-      if (matchMedia("(hover:hover)").matches)
-        document.querySelectorAll<HTMLElement>(".magnet,.art").forEach((el) => {
-          const deck = el.querySelector(".deck"),
-            target = deck || el;
-          const x = gsap.quickTo(target, deck ? "rotationY" : "x", {
-              duration: 0.42,
-            }),
-            y = gsap.quickTo(target, deck ? "rotationX" : "y", {
-              duration: 0.42,
-            });
-          el.addEventListener(
-            "pointermove",
-            (e) => {
-              const r = el.getBoundingClientRect();
-              x(((e.clientX - r.left) / r.width - 0.5) * 10);
-              y(((e.clientY - r.top) / r.height - 0.5) * (deck ? -10 : 6));
-            },
-            { signal: controller.signal },
-          );
-          el.addEventListener(
-            "pointerleave",
-            () => {
-              x(0);
-              y(0);
-            },
-            { signal: controller.signal },
-          );
+      // The hero prints drift with the pointer; site.css sets each one's depth.
+      const art = document.querySelector<HTMLElement>(".art");
+      if (art && matchMedia("(hover:hover)").matches) {
+        const drift = (x: number, y: number) => {
+          art.style.setProperty("--mx", x.toFixed(3));
+          art.style.setProperty("--my", y.toFixed(3));
+        };
+        art.addEventListener(
+          "pointermove",
+          (e) => {
+            const r = art.getBoundingClientRect();
+            drift(
+              (e.clientX - r.left) / r.width - 0.5,
+              (e.clientY - r.top) / r.height - 0.5,
+            );
+          },
+          { signal: controller.signal },
+        );
+        art.addEventListener("pointerleave", () => drift(0, 0), {
+          signal: controller.signal,
         });
+      }
       return () => {
         controller.abort();
         lenis.destroy();

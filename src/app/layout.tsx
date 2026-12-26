@@ -1,53 +1,62 @@
-import "@fontsource-variable/inter";
+import "@fontsource-variable/inter/opsz.css";
 import "./globals.css";
+import "./site.css";
 
-import { GitHubLink } from "../github";
-import { Header, Mark } from "../ui";
+import { Header } from "../ui";
+import { Footer } from "../footer";
+import { TabBar } from "../tabbar";
+import { studio } from "../credits";
 import localFont from "next/font/local";
 import { origin } from "../seo";
-import type { Metadata } from "next";
-const studio = localFont({
+import type { Metadata, Viewport } from "next";
+const hand = localFont({
   src: "./StudioGeometric.ttf",
   variable: "--font-studio",
   display: "swap",
   weight: "400",
   adjustFontFallback: false,
 });
-export const viewport = { themeColor: "#6539ee", colorScheme: "light" };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   applicationName: "QRcrafto",
+  authors: [{ name: "QRcrafto", url: origin + "/about/" }],
+  creator: studio.name,
+  publisher: "QRcrafto",
   category: "technology",
   robots: {
     index: true,
     follow: true,
-    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  appleWebApp: { title: "QRcrafto", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html className={studio.variable} lang="en" suppressHydrationWarning>
+    <html className={hand.variable} lang="en" suppressHydrationWarning>
       <body>
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
         <Header />
-
-        {children}
-        <footer>
-          <div className="wrap row">
-            <a href="/" className="brand">
-              <Mark /> QRcrafto
-            </a>
-            <span className="hand footerNote">
-              Create. Customize. Scan. Export.
-            </span>
-            <div className="flex flex-wrap gap-5">
-              <GitHubLink compact />
-              <a href="/guides/">Guides</a>
-              <a href="/about/">About QRcrafto</a>
-              <a href="/privacy/">Privacy</a>
-            </div>
-          </div>
-        </footer>
+        <div id="content" tabIndex={-1}>
+          {children}
+        </div>
+        <Footer />
+        <TabBar />
       </body>
     </html>
   );

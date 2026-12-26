@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { types } from "./data";
 import { guides } from "./guides";
 import { repositoryUrl } from "./repository";
+import { studio } from "./credits";
+import { faq } from "./faq";
 
 export const origin = "https://qrcrafto.vercel.app";
-const image = origin + "/og.png";
-const alt =
-  "QRcrafto QR Code & Barcode Studio with a scannable link to the project on GitHub";
-const pages: Record<string, [string, string]> = {
+// Guides went live on the first date. Bump the second when page content changes.
+const published = "2026-12-24";
+export const updated = "2026-12-26";
+export const pages: Record<string, [string, string]> = {
   "/": [
     "Free QR Code Generator & Barcode Studio",
     "Create custom QR codes and barcodes for free. Add logos, design UPI payment codes, scan images and download PNG, SVG or PDF files without signing up.",
@@ -114,6 +116,13 @@ for (const [id, [label]] of Object.entries(types)) {
 for (const [slug, guide] of Object.entries(guides))
   pages["/guides/" + slug + "/"] = [guide.title, guide.intro];
 export const canonicalPaths = Object.keys(pages);
+// Each canonical page has its own share card, rendered by scripts/banners.cjs.
+export const cardPath = (path: string) =>
+  "/og/" + (path.slice(1, -1).replaceAll("/", "-") || "home") + ".jpg";
+const cardAlt = (path: string) =>
+  path === "/"
+    ? "QRcrafto, the free QR code and barcode studio, shown with a scannable QR code, payment card, Wi-Fi sign and barcode label"
+    : pages[path][0] + " on QRcrafto";
 export function toolPath(path: string[]) {
   const key = "/" + path.join("/") + "/";
   return key === "/qr-generator/payment/" ? "/qr-generator/upi/" : key;
@@ -121,22 +130,39 @@ export function toolPath(path: string[]) {
 export function pageMeta(path: string): Metadata {
   const [name, description] = pages[path],
     url = origin + path,
-    title = name + " | QRcrafto";
+    title = name + " | QRcrafto",
+    image = origin + cardPath(path),
+    alt = cardAlt(path),
+    guide = path.startsWith("/guides/")
+      ? guides[path.split("/")[2]]
+      : undefined;
   return {
     title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      type:
-        path.startsWith("/guides/") && path !== "/guides/"
-          ? "article"
-          : "website",
+      ...(guide
+        ? {
+            type: "article" as const,
+            publishedTime: published,
+            modifiedTime: updated,
+            section: guide.topic,
+          }
+        : { type: "website" as const }),
       url,
       title,
       description,
       siteName: "QRcrafto",
+      locale: "en_US",
       images: [
-        { url: image, width: 1200, height: 630, type: "image/png", alt },
+        {
+          url: image,
+          secureUrl: image,
+          width: 1200,
+          height: 630,
+          type: "image/jpeg",
+          alt,
+        },
       ],
     },
     twitter: {
@@ -151,8 +177,10 @@ export function pageMeta(path: string): Metadata {
 export function Schema({ path }: { path: string }) {
   const [name, description] = pages[path],
     url = origin + path,
+    image = origin + cardPath(path),
     webId = origin + "/#website",
-    appId = origin + "/#app";
+    appId = origin + "/#app",
+    orgId = origin + "/#organization";
   const graph: Record<string, unknown>[] = [];
   const guide = path.startsWith("/guides/")
     ? guides[path.split("/")[2]]
@@ -160,12 +188,26 @@ export function Schema({ path }: { path: string }) {
   if (path === "/") {
     graph.push(
       {
+        "@type": "Organization",
+        "@id": orgId,
+        name: "QRcrafto",
+        url,
+        logo: {
+          "@type": "ImageObject",
+          url: origin + "/icons/icon-512.png",
+          width: 512,
+          height: 512,
+        },
+        sameAs: [repositoryUrl],
+      },
+      {
         "@type": "WebSite",
         "@id": webId,
         name: "QRcrafto",
         url,
         description,
         inLanguage: "en",
+        publisher: { "@id": orgId },
       },
       {
         "@type": "WebApplication",
@@ -180,6 +222,8 @@ export function Schema({ path }: { path: string }) {
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
         sameAs: repositoryUrl,
+        publisher: { "@id": orgId },
+        creator: { "@type": "Organization", ...studio },
         featureList: [
           "Custom QR codes",
           "UPI payment QR codes",
@@ -187,6 +231,15 @@ export function Schema({ path }: { path: string }) {
           "Camera and image scanning",
           "Bulk SVG export",
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        mainEntity: faq.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
       },
     );
   } else {
@@ -197,7 +250,30 @@ export function Schema({ path }: { path: string }) {
         : null;
     const trail = parent ? ["/", parent, path] : ["/", path];
     graph.push({
+      "@type": path === "/guides/" ? "CollectionPage" : "WebPage",
+      "@id": url,
+      url,
+      name,
+      description,
+      inLanguage: "en",
+      dateModified: updated,
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": webId,
+        name: "QRcrafto",
+        url: origin + "/",
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: image,
+        width: 1200,
+        height: 630,
+      },
+      breadcrumb: { "@id": url + "#breadcrumb" },
+    });
+    graph.push({
       "@type": "BreadcrumbList",
+      "@id": url + "#breadcrumb",
       itemListElement: trail.map((part, i) => ({
         "@type": "ListItem",
         position: i + 1,
@@ -215,11 +291,14 @@ export function Schema({ path }: { path: string }) {
         image,
         inLanguage: "en",
         articleSection: guide.topic,
+        datePublished: published,
+        dateModified: updated,
         author: {
           "@type": "Organization",
           name: "QRcrafto",
           url: origin + "/about/",
         },
+        publisher: { "@type": "Organization", "@id": orgId, name: "QRcrafto" },
       });
   }
   return (

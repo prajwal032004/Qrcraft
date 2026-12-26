@@ -201,7 +201,7 @@ function Workspace({
   return (
     <main className="sub">
       <div className="wrap work stack">
-        <div className="row">
+        <div className="row workHead">
           <h1>
             {bulk
               ? "Bulk creation"
@@ -211,7 +211,7 @@ function Workspace({
                   ? (id === "upi" ? "UPI" : types[id][0]) + " QR code generator"
                   : "QR code generator"}
           </h1>
-          <div className="flex items-center gap-1">
+          <div className="toolbar">
             <button
               className="icon"
               title="Undo design (Ctrl Z)"

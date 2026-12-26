@@ -341,7 +341,9 @@ function finder(i: number, s: number, t = 0) {
 }
 export function pattern(i: number, eye = false) {
   return uri(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.2 -.2 7.4 7.4"><path fill="#262341" fill-rule="evenodd" d="' +
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.2 -.2 7.4 7.4"><path fill="#262341" ' +
+      (eye ? 'fill-rule="evenodd" ' : "") +
+      'd="' +
       (eye
         ? finder(i, 7) + finder(i, 7, 1) + "M2 2h3v3h-3z"
         : Array.from(
